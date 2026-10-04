@@ -1,27 +1,23 @@
 print("welcome to todo list")
 
-list_of_tasks = []
-volume = int(input("how many tasks you have"))
-
-for volume in range(volume):
-    class Task:
-        def __init__(self, title):
+class Task:
+    def __init__(self, title, done=False):
             self.title = title
-            self.title = input("enter your task: ")
+            self.done = done
 
-        def mark_done(self):
-            for lists in self.title:
-                f"{lists}"
-                return list_of_tasks
-
-    class Listcheak(Task):
-        global list_of_tasks
-        def cheak():
-                if not list_of_tasks:
-                    print("None")
-                    return
-                for i, lists in enumerate(list_of_tasks, start=1):
-                    print(f"{i}. {lists}")
+    def mark_done(self):
+        if self.done == True:
+              return f"[x] {self.title}"          
+        
+    def __str__(self):
+        if self.done == False:
+              return f"[ ] {self.title}"
 
 
+f = Task("eat food")
+t = Task("eat food").mark_done
+print(t)
+print(f)
+
+    
 
