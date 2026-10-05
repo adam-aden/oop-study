@@ -23,19 +23,35 @@ class Todolist:
         self.tasks.append(task)
     
     def complete(self, index):
+        if index < 1 or index > len(self.tasks):
+            print("something wrong")
+            return
         self.tasks[index - 1].mark_done()
 
     def remove(self, index):
+        if index < 1 or index > len(self.tasks):
+            print("something wrong")
+            return
         self.tasks.pop(index - 1)
 
     def show(self):
         for i, task in enumerate(self.tasks, start= 1):
             print(f"{i}. {task}")
-        
+
+    def show_pending(self):
+        for i, tas
+        #continue
+
 mylist = Todolist()
-mylist.add("take a shower")
-mylist.add("read a book")
-mylist.add("running")
-mylist.complete(1)
-mylist.remove(3)
-mylist.show()
+
+num_of_tasks = int(input("enter how many tasks"))
+for i in range(num_of_tasks):
+    add = input("enter tasks")
+    mylist.add(add)
+    mylist.show()
+
+num_of_done = int(input("enter how many tasks you done"))
+for i in range(num_of_done):
+    finish = int(input("enter index of task"))
+    mylist.complete(finish)
+    mylist.show()

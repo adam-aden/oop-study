@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-data = []
+
 
 class User(ABC):
     @abstractmethod
