@@ -39,8 +39,14 @@ class Todolist:
             print(f"{i}. {task}")
 
     def show_pending(self):
-        for i, tas
-        #continue
+        for i, task in enumerate(self.tasks, start=1):
+            if not task.done:
+                print(f"{i}. {task}")
+
+    def seve(self, filename):
+        with open(filename, "w", encoding="utf-8") as f:
+            for task in self.tasks:
+                f.write(f"{task}") #contune
 
 mylist = Todolist()
 
@@ -55,3 +61,6 @@ for i in range(num_of_done):
     finish = int(input("enter index of task"))
     mylist.complete(finish)
     mylist.show()
+    print("this is pending")
+    mylist.show_pending()
+
