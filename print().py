@@ -43,10 +43,20 @@ class Todolist:
             if not task.done:
                 print(f"{i}. {task}")
 
-    def seve(self, filename):
+    def save(self, filename):
         with open(filename, "w", encoding="utf-8") as f:
             for task in self.tasks:
-                f.write(f"{task}") #contune
+                f.write(f"{task}\n")
+
+    def load(self, filename):
+        self.tasks = []
+        with open(filename, "r", encoding="utf-8") as f:
+            for line in f:
+                lines = line.rstrip("\n")
+                done = lines.startswith("[x]")
+                title = lines[4:]
+                task = Task(title, done)
+                self.tasks.append(task)
 
 mylist = Todolist()
 
@@ -63,4 +73,10 @@ for i in range(num_of_done):
     mylist.show()
     print("this is pending")
     mylist.show_pending()
+    mylist.save("todo.txt")
+    print()
+
+newlist = Todolist()
+newlist.load("todo.txt")
+newlist.show()
 
