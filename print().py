@@ -73,8 +73,9 @@ for i in range(num_of_done):
     mylist.show()
     print("this is pending")
     mylist.show_pending()
-    mylist.save("todo.txt")
-    print()
+
+mylist.save("todo.txt")
+print("total is:")
 
 newlist = Todolist()
 newlist.load("todo.txt")
