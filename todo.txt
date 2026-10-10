@@ -1,2 +1,2 @@
-[x] sleep
-[ ] wake
+[x] a
+[ ] d

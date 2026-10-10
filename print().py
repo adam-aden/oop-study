@@ -71,8 +71,10 @@ for i in range(num_of_done):
     finish = int(input("enter index of task"))
     mylist.complete(finish)
     mylist.show()
-    print("this is pending")
+    print()
+    print("-----------this is pending------------")
     mylist.show_pending()
+    print("--------------------------------------")
 
 mylist.save("todo.txt")
 print("total is:")
