@@ -33,7 +33,7 @@ class Bank:
 
     def find(self, owner):
         for acc in self.accounts:
-            if acc.username in owner:
+            if acc.username == owner:
                 return acc
         print(f"can't find '{owner}'")
         return None
@@ -52,13 +52,18 @@ class Bank:
     def save(self, filename):
         with open(filename, "w", encoding="utf-8") as f:
             for acc in self.accounts:
-                f.write(f"{acc}\n")
+                f.write(f"{acc.username}|{acc.balance}\n")
 
     def load(self, filename):
         self.accounts = []
         with open(filename, "r", encoding="utf-8") as f:
             for line in f:
-                line = line.rstrip() ต่อ
+                line = line.rstrip()
+                parts = line.split("|")
+                name = parts[0]
+                balance = int(parts[1])
+                acc = Account(name, balance)
+                self.accounts.append(acc)
 
 
 
@@ -74,3 +79,14 @@ print(bank.find("Nobody"))
 bank.transfer("somchai", "k", 5000)
 print(bank.find("somchai"))
 print(bank.find("k"))
+
+bank.save("bank.txt")
+
+
+print("------------newbank-------------")
+
+newbank = Bank()
+newbank.load("bank.txt")
+print(newbank.find("somchai"))
+print(newbank.find("k"))
+print("------------newbank-------------")
