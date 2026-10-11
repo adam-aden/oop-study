@@ -50,36 +50,71 @@ class Todolist:
 
     def load(self, filename):
         self.tasks = []
-        with open(filename, "r", encoding="utf-8") as f:
-            for line in f:
-                lines = line.rstrip("\n")
-                done = lines.startswith("[x]")
-                title = lines[4:]
-                task = Task(title, done)
-                self.tasks.append(task)
+        try:
+            with open(filename, "r", encoding="utf-8") as f:
+                for line in f:
+                    lines = line.rstrip("\n")
+                    done = lines.startswith("[x]")
+                    title = lines[4:]
+                    task = Task(title, done)
+                    self.tasks.append(task)
+        except FileNotFoundError:
+            self.tasks = []
 
 mylist = Todolist()
 
-num_of_tasks = int(input("enter how many tasks"))
-for i in range(num_of_tasks):
-    add = input("enter tasks")
-    mylist.add(add)
-    mylist.show()
+while True:
+    print("1.add 2.remove 3.complete 4.show 0.exit s.save l.load")
+    choice = input("choice: ")
 
-num_of_done = int(input("enter how many tasks you done"))
-for i in range(num_of_done):
-    finish = int(input("enter index of task"))
-    mylist.complete(finish)
-    mylist.show()
-    print()
-    print("-----------this is pending------------")
-    mylist.show_pending()
-    print("--------------------------------------")
+    if choice == "s":
+        mylist.save("todo.txt")
+        print("file saved")
+        mylist.show()
 
-mylist.save("todo.txt")
-print("total is:")
+    elif choice == "l":
+        mylist.load("todo.txt")
+        print("loaded")
+        mylist.show()
 
+    elif choice == "1":
+        value = int(input("enter value tasks(add)"))
+        for i in range(value):
+            taskadd = input("enter tasks: ")
+            mylist.add(taskadd)
+            mylist.show()
+
+    elif choice == "2":
+        try:
+            mylist.show
+            value = int(input("enter index of tasks(remove)"))
+        except ValueError:
+            print("enter number")
+            continue
+        mylist.remove(value)
+        mylist.show_pending()
+        
+    elif choice == "3":
+        try:
+            mylist.show()
+            value = int(input("enter index tasks that you complete"))
+        except ValueError:
+            print("enter number")
+            continue
+        mylist.complete(value)
+        mylist.show()
+
+    elif choice == "4":
+        mylist.show()
+
+    elif choice == "0":
+        break
+
+    else: print("invalid choice")
+
+print("----------------result----------------")
 newlist = Todolist()
 newlist.load("todo.txt")
 newlist.show()
+
 
