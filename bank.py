@@ -43,7 +43,7 @@ class Bank:
         dst = self.find(to_owner)
         #src.withdraw(amount)
         if src is None or dst is None:
-            print("don't enough money")
+            print("account not found")
             return
         if src.withdraw(amount):
             dst.deposit(amount)
@@ -58,6 +58,8 @@ class Bank:
         self.accounts = []
         with open(filename, "r", encoding="utf-8") as f:
             for line in f:
+                if not line:
+                    continue
                 line = line.rstrip()
                 parts = line.split("|")
                 name = parts[0]
@@ -84,7 +86,6 @@ bank.save("bank.txt")
 
 
 print("------------newbank-------------")
-
 newbank = Bank()
 newbank.load("bank.txt")
 print(newbank.find("somchai"))
