@@ -23,6 +23,17 @@ class Account:
     def __str__(self):
         return f"{self.username}, {self.balance}"
 
+class SavingAccount(Account):
+    def __init__(self, username, balance, rate):
+        super().__init__(username, balance)
+        self.rate = rate
+
+    def add_interest(self):
+        interest = self.rate * self.balance
+        self.balance = self.balance + interest
+        return
+
+
 class Bank:
     def __init__(self):
         self.accounts = []
@@ -77,6 +88,12 @@ bank.transfer("somchai", "k", 200)
 print(bank.find("somchai"))
 print(bank.find("k"))
 print(bank.find("Nobody"))
+
+s = SavingAccount("somchai", 1000, 0.015)
+s.add_interest()
+print(f"insaving is {s}")
+s.withdraw(5000)
+
 
 bank.transfer("somchai", "k", 5000)
 print(bank.find("somchai"))
