@@ -1,2 +1,2 @@
-somchai|100
-k|200
+adam|500
+adam|1015.0

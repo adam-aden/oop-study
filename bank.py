@@ -1,7 +1,8 @@
 print("welcome to bank")
 
 class Account:
-    def __init__(self, username, balance=0):
+    def __init__(self, number, username, balance=0):
+        self.number = number
         self.username = username
         self.balance = balance
 
@@ -24,8 +25,8 @@ class Account:
         return f"{self.username}, {self.balance}"
 
 class SavingAccount(Account):
-    def __init__(self, username, balance, rate):
-        super().__init__(username, balance)
+    def __init__(self, number, username, balance, rate):
+        super().__init__(number, username, balance)
         self.rate = rate
 
     def add_interest(self):
@@ -33,20 +34,28 @@ class SavingAccount(Account):
         self.balance = self.balance + interest
         return
 
-
 class Bank:
     def __init__(self):
         self.accounts = []
+        self.next_number = 1
 
     def open_account(self, owner):
-        owneracc = Account(owner)
-        self.accounts.append(owneracc)
+        acc = Account(self.next_number, owner)
+        self.accounts.append(acc)
+        self.next_number += 1
+        return acc.number
+    
+    def open_saving(self, owner, rate):
+        acc = SavingAccount(self.next_number, owner, 0, rate)
+        self.accounts.append(acc)
+        self.next_number += 1
+        return acc.number
 
-    def find(self, owner):
+    def find(self, number):
         for acc in self.accounts:
-            if acc.username == owner:
+            if acc.number == number:
                 return acc
-        print(f"can't find '{owner}'")
+        print(f"can't find '{number}'")
         return None
 
     def transfer(self, from_owner, to_owner, amount):
@@ -74,30 +83,23 @@ class Bank:
                 line = line.rstrip()
                 parts = line.split("|")
                 name = parts[0]
-                balance = int(parts[1])
+                balance = float(parts[1])
                 acc = Account(name, balance)
                 self.accounts.append(acc)
 
 
 
 bank = Bank()
-bank.open_account("somchai")
-bank.open_account("k")
-bank.find("somchai").deposit(300) #I have to add deposit
-bank.transfer("somchai", "k", 200)
-print(bank.find("somchai"))
-print(bank.find("k"))
-print(bank.find("Nobody"))
-
-s = SavingAccount("somchai", 1000, 0.015)
-s.add_interest()
-print(f"insaving is {s}")
-s.withdraw(5000)
-
-
-bank.transfer("somchai", "k", 5000)
-print(bank.find("somchai"))
-print(bank.find("k"))
+n1 = bank.open_account("adam")
+n2 = bank.open_saving("adam", 0.015)
+bank.find(n1).deposit(500)
+bank.find(n2).deposit(1000)
+print(n1)
+print(n2)
+print(bank.find(n1))
+print(bank.find(n2))
+bank.find(n2).add_interest()
+print(bank.find(n2))
 
 bank.save("bank.txt")
 
@@ -105,6 +107,6 @@ bank.save("bank.txt")
 print("------------newbank-------------")
 newbank = Bank()
 newbank.load("bank.txt")
-print(newbank.find("somchai"))
+print(newbank.find("adam"))
 print(newbank.find("k"))
 print("------------newbank-------------")
