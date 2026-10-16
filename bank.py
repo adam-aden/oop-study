@@ -32,7 +32,6 @@ class SavingAccount(Account):
     def add_interest(self):
         interest = self.rate * self.balance
         self.balance = self.balance + interest
-        return
 
 class Bank:
     def __init__(self):
@@ -106,7 +105,6 @@ class Bank:
                 biggest = acc.number
         self.next_number = biggest + 1
 
-
 bank = Bank()
 while True:
     print("1.open account 2.open saving 3.deposit 4.transfer 5.show 6.save 7.load 0.exit")
@@ -155,4 +153,13 @@ while True:
                 print(acc.number)
         except FileNotFoundError:
             print("not saved file yet")
+
+    elif x == "8":
+        id_saving = int(input("enter saving account id:"))
+        answer = bank.find(id_saving)
+        if isinstance(answer, SavingAccount):
+            answer.add_interest()
+            print(answer)
+        else:    
+            print("can't find id/not a saving account")
 
