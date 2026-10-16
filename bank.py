@@ -58,9 +58,9 @@ class Bank:
         print(f"can't find '{number}'")
         return None
 
-    def transfer(self, from_owner, to_owner, amount):
-        src = self.find(from_owner)
-        dst = self.find(to_owner)
+    def transfer(self, from_number, to_number, amount):
+        src = self.find(from_number)
+        dst = self.find(to_number)
         #src.withdraw(amount)
         if src is None or dst is None:
             print("account not found")
@@ -72,7 +72,10 @@ class Bank:
     def save(self, filename):
         with open(filename, "w", encoding="utf-8") as f:
             for acc in self.accounts:
-                f.write(f"{acc.username}|{acc.balance}\n")
+                if isinstance(acc, SavingAccount):
+                    f.write(f"saving|{acc.number}|{acc.username}|{acc.balance}|{acc.rate}\n")
+                else:
+                    f.write(f"account|{acc.number}|{acc.username}|{acc.balance}\n")
 
     def load(self, filename):
         self.accounts = []
@@ -82,31 +85,74 @@ class Bank:
                     continue
                 line = line.rstrip()
                 parts = line.split("|")
-                name = parts[0]
-                balance = float(parts[1])
-                acc = Account(name, balance)
+                kind = parts[0]
+                number = int(parts[1])
+                name = parts[2]
+                balance = float(parts[3])
+                acc = Account(number, name, balance)
+
+                if kind == "saving":
+                    rate = float(parts[4])
+                    acc = SavingAccount(number, name, balance, rate)
+                else:
+                    acc = Account(number, name, balance)
+
                 self.accounts.append(acc)
 
 
+        biggest = 0
+        for acc in self.accounts:
+            if acc.number > biggest:
+                biggest = acc.number
+        self.next_number = biggest + 1
+
 
 bank = Bank()
-n1 = bank.open_account("adam")
-n2 = bank.open_saving("adam", 0.015)
-bank.find(n1).deposit(500)
-bank.find(n2).deposit(1000)
-print(n1)
-print(n2)
-print(bank.find(n1))
-print(bank.find(n2))
-bank.find(n2).add_interest()
-print(bank.find(n2))
+while True:
+    print("1.open account 2.open saving 3.deposit 4.transfer 5.show 6.save 7.load 0.exit")
+    print("8.add interest")
+    x = input("enter choice")
 
-bank.save("bank.txt")
+    if x == "1":
+        name = input("enter your name")
+        number = bank.open_account(name)
+        print("you account number:", number)
 
+    elif x == "0":
+        break
+    
+    elif x == "2":
+        name = input("enter your name")
+        number = bank.open_saving(name, 0.015)
+        print("your account id number:", number)
 
-print("------------newbank-------------")
-newbank = Bank()
-newbank.load("bank.txt")
-print(newbank.find("adam"))
-print(newbank.find("k"))
-print("------------newbank-------------")
+    elif x == "3":
+        id = int(input("enter your account id number"))
+        moneyadd = float(input("enter how much you add money"))
+        bank.find(id).deposit(moneyadd)
+        print(bank.find(id))
+
+    elif x == "4":
+        from_number = int(input("enter your id account"))
+        amount = float(input("enter how much"))
+        to_number = int(input("enter account you want to transfer"))
+        bank.transfer(from_number, to_number, amount)
+        print(f"{from_number} -> {to_number}")
+
+    elif x == "5":
+        watch = int(input("enter id user to show"))
+        print(bank.find(watch))
+
+    elif x == "6":
+        bank.save("bank.txt")
+        print("saved")
+
+    elif x == "7":
+        try:
+            bank.load("bank.txt")
+            print("loaded")
+            for acc in bank.accounts:
+                print(acc.number)
+        except FileNotFoundError:
+            print("not saved file yet")
+

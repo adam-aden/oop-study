@@ -1,2 +1,2 @@
-adam|500
-adam|1015.0
+account|1|adam|0
+saving|2|yuno|0|0.015
