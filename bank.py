@@ -22,7 +22,7 @@ class Account:
         return True
 
     def __str__(self):
-        return f"{self.username}, {self.balance}"
+        return f"{self.username}, money:{self.balance}"
 
 class SavingAccount(Account):
     def __init__(self, number, username, balance, rate):
@@ -32,6 +32,9 @@ class SavingAccount(Account):
     def add_interest(self):
         interest = self.rate * self.balance
         self.balance = self.balance + interest
+
+    def __str__(self):
+        return f"{super().__str__()}, rate:{self.rate}"
 
 class Bank:
     def __init__(self):
@@ -60,7 +63,6 @@ class Bank:
     def transfer(self, from_number, to_number, amount):
         src = self.find(from_number)
         dst = self.find(to_number)
-        #src.withdraw(amount)
         if src is None or dst is None:
             print("account not found")
             return
@@ -125,10 +127,16 @@ while True:
         print("your account id number:", number)
 
     elif x == "3":
-        id = int(input("enter your account id number"))
-        moneyadd = float(input("enter how much you add money"))
-        bank.find(id).deposit(moneyadd)
-        print(bank.find(id))
+        try:
+            id = int(input("enter your account id number"))
+            moneyadd = float(input("enter how much you add money"))
+        except ValueError:
+            print("enter number")
+        try:
+            bank.find(id).deposit(moneyadd)
+            print(bank.find(id))
+        except AttributeError:
+            print()
 
     elif x == "4":
         from_number = int(input("enter your id account"))
@@ -138,8 +146,13 @@ while True:
         print(f"{from_number} -> {to_number}")
 
     elif x == "5":
-        watch = int(input("enter id user to show"))
-        print(bank.find(watch))
+        try:
+            watch = int(input("enter id user to show"))
+            print("-------------------------------------")
+            print(bank.find(watch))
+            print("-------------------------------------")
+        except AttributeError:
+            print()
 
     elif x == "6":
         bank.save("bank.txt")
