@@ -135,7 +135,7 @@ while True:
         try:
             bank.find(id).deposit(moneyadd)
             print(bank.find(id))
-        except AttributeError:
+        except AttributeError, NameError:
             print()
 
     elif x == "4":
